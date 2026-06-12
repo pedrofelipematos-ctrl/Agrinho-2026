@@ -1,0 +1,308 @@
+/* Paleta de Cores e Definições de Fontes Rústicas */
+:root {
+    --azul-agro: #1b3d54;
+    --azul-claro: #2c5e7a;
+    --marrom-rustico: #4a3b32;
+    --palha: #f4f1ea;
+    --areia: #e6dfd3;
+    --branco: #ffffff;
+    --fonte-titulo: 'Special Elite', cursive;
+    --fonte-corpo: 'Zilla Slab', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    font-size: 13px; /* Fontes pequenas */
+    line-height: 1.5;
+    background-color: var(--palha);
+    color: var(--marrom-rustico);
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    letter-spacing: 1px;
+}
+
+/* PARTE 1: Menu de Navegação */
+.menu-header {
+    background-color: var(--azul-agro);
+    border-bottom: 3px solid var(--marrom-rustico);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.menu-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.logo a {
+    color: var(--palha);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: var(--fonte-titulo);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: var(--palha);
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 5px 8px;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background-color: var(--marrom-rustico);
+    color: var(--palha);
+}
+
+/* PARTE 2: Destaque (Hero) */
+.destaque-section {
+    background: linear-gradient(rgba(27, 61, 84, 0.8), rgba(74, 59, 50, 0.8)), 
+                url('https://unsplash.com');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--palha);
+    padding: 120px 20px 80px 20px;
+    text-align: center;
+    border-bottom: 4px dashed var(--marrom-rustico);
+}
+
+.destaque-conteudo {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.destaque-section h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--palha);
+    text-shadow: 2px 2px var(--marrom-rustico);
+}
+
+.destaque-section p {
+    font-size: 14px;
+    margin-bottom: 25px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-destaque {
+    display: inline-block;
+    background-color: var(--azul-claro);
+    color: var(--branco);
+    padding: 8px 18px;
+    text-decoration: none;
+    font-family: var(--fonte-titulo);
+    font-size: 12px;
+    border: 2px solid var(--palha);
+    box-shadow: 3px 3px 0px var(--marrom-rustico);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-destaque:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--marrom-rustico);
+}
+
+/* PARTE 3: Planos de Serviço (4 Cards) */
+.servicos-section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.servicos-section h2 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 40px;
+    position: relative;
+    color: var(--azul-agro);
+}
+
+.servicos-section h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--marrom-rustico);
+    margin: 8px auto 0 auto;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card-plano {
+    background-color: var(--branco);
+    border: 1px solid var(--areia);
+    border-bottom: 4px solid var(--azul-agro);
+    padding: 20px;
+    text-align: center;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card-plano:hover {
+    transform: translateY(-5px);
+    border-bottom-color: var(--marrom-rustico);
+}
+
+.card-plano h3 {
+    font-size: 16px;
+    color: var(--azul-agro);
+    margin-bottom: 10px;
+}
+
+.card-plano .preco {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--marrom-rustico);
+    margin-bottom: 15px;
+    font-family: var(--fonte-titulo);
+}
+
+.card-plano ul {
+    list-style: none;
+    margin-bottom: 20px;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.card-plano ul li {
+    margin-bottom: 8px;
+    font-size: 12px;
+    position: relative;
+}
+
+.card-plano ul li::before {
+    content: "✓";
+    color: var(--azul-claro);
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.btn-plano {
+    display: block;
+    width: 100%;
+    background-color: var(--palha);
+    color: var(--azul-agro);
+    border: 1px solid var(--azul-agro);
+    padding: 6px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+.btn-plano:hover {
+    background-color: var(--azul-agro);
+    color: var(--branco);
+}
+
+/* PARTE 4: Parte Final (Contatos e Redes) */
+.footer-section {
+    background-color: var(--marrom-rustico);
+    color: var(--palha);
+    padding: 40px 20px;
+    border-top: 5px solid var(--azul-agro);
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.footer-box h4 {
+    font-family: var(--fonte-titulo);
+    font-size: 14px;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed var(--areia);
+    padding-bottom: 5px;
+    color: var(--palha);
+}
+
+.footer-box p, .footer-box a {
+    font-size: 12px;
+    color: var(--areia);
+    text-decoration: none;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.footer-box a:hover {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+.social-link-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 11px;
+    border-top: 1px solid rgba(230, 223, 211, 0.2);
+    padding-top: 20px;
+    color: var(--areia);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .menu-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .destaque-section {
+        padding-top: 150px;
+    }
+    .destaque-section h1 {
+        font-size: 22px;
+    }
+}
